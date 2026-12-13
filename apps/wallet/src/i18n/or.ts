@@ -1,0 +1,25 @@
+import type { ConsentCatalog } from './en';
+
+export const or: ConsentCatalog = {
+  languageName: 'ଓଡ଼ିଆ',
+  requester: 'କିଏ ମାଗୁଛନ୍ତି',
+  purpose: 'କାହିଁକି ମାଗୁଛନ୍ତି',
+  shared: 'କଣ ସେୟାର ହେବ',
+  hidden: 'କଣ ଲୁଚି ରହିବ',
+  denied: 'ଅନୁରୋଧ କାହିଁକି ଅଟକିଲା',
+  noHidden: 'ତାଲିକାରେ ଅନ୍ୟ କୌଣସି ତଥ୍ୟ ନାହିଁ',
+  none: 'କିଛି ନାହିଁ',
+  readAloud: 'ସମ୍ମତି ଶୁଣନ୍ତୁ',
+  stopSpeaking: 'ପଢ଼ିବା ବନ୍ଦ କରନ୍ତୁ',
+  voiceUnavailable: 'ଏହି ଭାଷା ପାଇଁ ସ୍ୱର ଉପଲବ୍ଧ ନାହିଁ। ଦୟାକରି ଲେଖା ପଢ଼ନ୍ତୁ।',
+  voiceError: 'ସ୍ୱର ଆରମ୍ଭ ହୋଇପାରିଲା ନାହିଁ। ଦୟାକରି ଲେଖା ପଢ଼ନ୍ତୁ।',
+  approve: 'ସମ୍ମତି ଦେଇ ଯାଞ୍ଚ କରନ୍ତୁ',
+  deny: 'ଅନୁରୋଧ ମନା କରନ୍ତୁ',
+  passkeyExplanation: 'ପାସ୍‌କି ଏହି ଉପକରଣରେ ବ୍ୟବହାରକାରୀଙ୍କୁ ଯାଞ୍ଚ କରେ। ଏହା UIDAI ବାୟୋମେଟ୍ରିକ ପ୍ରମାଣୀକରଣ ନୁହେଁ।',
+  softwareFallback: 'ସଫ୍ଟୱେର-କି ସ୍ୟାଣ୍ଡବକ୍ସ ବିକଳ୍ପ: କମ୍ ନିଶ୍ଚିତତା; ଏହା ବାୟୋମେଟ୍ରିକ ଯାଞ୍ଚ ନୁହେଁ।',
+  policyDenial: 'ମଗାଯାଇଥିବା ତଥ୍ୟ ଏହି ଉଦ୍ଦେଶ୍ୟ ପାଇଁ ଅନୁମତି ସୀମା ବାହାରେ।',
+  untrustedDenial: 'ଏହି ଅନୁରୋଧ ପାଇଁ ସେବାଟି ବିଶ୍ୱସ୍ତ ତାଲିକାରେ ନାହିଁ।',
+  genericDenial: 'ବର୍ତ୍ତମାନ ନିୟମ ଅନୁସାରେ ଅନୁରୋଧ ଅନୁମୋଦିତ ହୋଇପାରିଲା ନାହିଁ।',
+  claims: { age_over_18: '୧୮ ବର୍ଷରୁ ଅଧିକ', state: 'ରାଜ୍ୟ', verified_resident_status: 'ଯାଞ୍ଚ ହୋଇଥିବା ବାସିନ୍ଦା ସ୍ଥିତି', full_name: 'ପୂରା ନାମ', address: 'ପୂରା ଠିକଣା', dob: 'ଜନ୍ମ ତାରିଖ' },
+  purposes: { insurance_discovery: 'ବୀମା ପ୍ରାରମ୍ଭିକ ଯାଞ୍ଚ', loan_precheck: 'ଋଣ ପ୍ରାରମ୍ଭିକ ଯାଞ୍ଚ', rental_onboarding: 'ଭଡ଼ା ପଞ୍ଜୀକରଣ', gig_onboarding: 'ଗିଗ୍ କାମ ପଞ୍ଜୀକରଣ', offline_eligibility: 'ଅଫଲାଇନ୍ ଯୋଗ୍ୟତା ଯାଞ୍ଚ' },
+};

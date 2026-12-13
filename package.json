@@ -3,25 +3,39 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.13 <23" },
-  "workspaces": ["apps/server", "apps/wallet", "apps/verifier-portal", "packages/contracts"],
+  "engines": {
+    "node": ">=22.13 <23"
+  },
+  "workspaces": [
+    "apps/server",
+    "apps/wallet",
+    "apps/verifier-portal",
+    "packages/contracts"
+  ],
   "scripts": {
     "build": "tsc --noEmit && npm run build -w @setu/wallet && npm run build -w @setu/verifier-portal",
     "test": "vitest run",
+    "test:e2e": "playwright test -c playwright.config.ts",
     "dev": "concurrently -k -n server,wallet,verifier \"npm run dev -w @setu/server\" \"npm run dev -w @setu/wallet\" \"npm run dev -w @setu/verifier-portal\""
   },
   "dependencies": {
     "@sd-jwt/core": "0.25.1",
     "@sd-jwt/crypto-nodejs": "0.19.0",
+    "@simplewebauthn/browser": "14.2.0",
+    "@simplewebauthn/server": "14.1.0",
     "canonicalize": "2.1.0",
     "fastify": "5.12.9",
     "jose": "6.3.1",
+    "jsqr": "1.4.0",
+    "qrcode": "1.5.4",
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.0",
     "@types/node": "22.15.30",
+    "@types/qrcode": "1.5.6",
     "@types/react": "19.0.14",
     "@types/react-dom": "19.0.5",
     "@vitejs/plugin-react": "4.3.4",

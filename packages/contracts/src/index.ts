@@ -1,4 +1,5 @@
 import { z } from 'zod';
+export * from './webauthn.js';
 
 export const IdSchema = z.string().min(1).max(128).regex(/^[A-Za-z0-9._:-]+$/);
 export const ClaimSchema = z.enum(['age_over_18', 'state', 'verified_resident_status', 'full_name', 'address', 'dob']);

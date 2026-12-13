@@ -1,0 +1,25 @@
+import type { ConsentCatalog } from './en';
+
+export const hi: ConsentCatalog = {
+  languageName: 'हिन्दी',
+  requester: 'कौन पूछ रहा है',
+  purpose: 'क्यों पूछ रहा है',
+  shared: 'क्या साझा होगा',
+  hidden: 'क्या छिपा रहेगा',
+  denied: 'अनुरोध क्यों रोका गया',
+  noHidden: 'सूची में कोई अन्य जानकारी नहीं',
+  none: 'कोई नहीं',
+  readAloud: 'सहमति सुनें',
+  stopSpeaking: 'सुनाना बंद करें',
+  voiceUnavailable: 'इस भाषा के लिए आवाज़ उपलब्ध नहीं है। कृपया पाठ पढ़ें।',
+  voiceError: 'आवाज़ शुरू नहीं हो सकी। कृपया पाठ पढ़ें।',
+  approve: 'सहमति दें और जाँचें',
+  deny: 'अनुरोध अस्वीकार करें',
+  passkeyExplanation: 'पासकी इस उपकरण पर उपयोगकर्ता की पुष्टि करती है। यह UIDAI बायोमेट्रिक प्रमाणीकरण नहीं है।',
+  softwareFallback: 'सॉफ़्टवेयर-कुंजी सैंडबॉक्स विकल्प: कम भरोसे वाला; यह बायोमेट्रिक जाँच नहीं है।',
+  policyDenial: 'माँगी गई जानकारी इस उद्देश्य के लिए अनुमत सीमा से बाहर है।',
+  untrustedDenial: 'यह सेवा इस अनुरोध के लिए विश्वसनीय सूची में नहीं है।',
+  genericDenial: 'मौजूदा नियमों के तहत यह अनुरोध स्वीकृत नहीं हो सका।',
+  claims: { age_over_18: '18 वर्ष से अधिक', state: 'राज्य', verified_resident_status: 'सत्यापित निवासी स्थिति', full_name: 'पूरा नाम', address: 'पूरा पता', dob: 'जन्म तिथि' },
+  purposes: { insurance_discovery: 'बीमा प्रारंभिक जाँच', loan_precheck: 'ऋण प्रारंभिक जाँच', rental_onboarding: 'किराए के लिए पंजीकरण', gig_onboarding: 'गिग कार्य पंजीकरण', offline_eligibility: 'ऑफ़लाइन पात्रता जाँच' },
+};

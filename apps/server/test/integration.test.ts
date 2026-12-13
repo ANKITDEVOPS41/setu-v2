@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createHash, createPublicKey, generateKeyPairSync, verify } from 'node:crypto';
+import { createHash, createPublicKey, generateKeyPairSync, randomBytes, sign, verify } from 'node:crypto';
 import canonicalize from 'canonicalize';
 import type { DisclosureIntent } from '@setu/contracts';
 import { createApp } from '../src/app.js';
 import { makeIntentHash } from '../src/policy/canonical-intent.js';
 
 type Server = ReturnType<typeof createApp>;
-type Prepared = { intent: DisclosureIntent; intentHash: string; presentation: string };
+type Prepared = { intent: DisclosureIntent; intentHash: string; presentation: string; sessionId: string; approvalToken: string; holderPublicJwk: { kty: string; crv: string; x: string } };
 let server: Server;
 
 beforeEach(() => { server = createApp({ databasePath: ':memory:' }); });
@@ -24,15 +24,27 @@ async function prepare(scenarioId: string, verifierId: string): Promise<Prepared
   const { publicKey, privateKey } = generateKeyPairSync('ed25519');
   const holderPublicJwk = publicKey.export({ format: 'jwk' });
   const holderPrivateJwk = privateKey.export({ format: 'jwk' });
+  const sessionId = randomBytes(32).toString('base64url');
+  const options = await server.app.inject({ method: 'POST', url: '/api/webauthn/software/options', payload: {
+    intent: created.intent, intentHash: created.intentHash, holderPublicJwk, sessionId, webauthnUnavailable: true,
+  } });
+  expect(options.json().ok).toBe(true);
+  const { challengeId, challenge } = options.json();
+  const signature = sign(null, Buffer.from(challenge), privateKey).toString('base64url');
+  const approval = await server.app.inject({ method: 'POST', url: '/api/webauthn/software/verify', payload: {
+    intent: created.intent, intentHash: created.intentHash, sessionId, challengeId, signature,
+  } });
+  expect(approval.json()).toMatchObject({ ok: true, receipt: { assurance: 'SOFTWARE_KEY_SANDBOX' } });
+  const approvalToken = approval.json().approvalToken;
   const issued = await server.app.inject({ method: 'POST', url: '/api/demo/issue', payload: {
-    intent: created.intent, intentHash: created.intentHash, holderPublicJwk,
+    intent: created.intent, intentHash: created.intentHash, holderPublicJwk, sessionId, approvalToken,
   } });
   expect(issued.json().ok).toBe(true);
   // Simulate a local holder: the private key never enters an API request.
   const { presentation } = await server.adapter.createPresentation({
     credential: issued.json().credential, holderPrivateJwk, intent: created.intent,
   });
-  return { intent: created.intent, intentHash: created.intentHash, presentation };
+  return { intent: created.intent, intentHash: created.intentHash, presentation, holderPublicJwk: holderPublicJwk as Prepared['holderPublicJwk'], sessionId, approvalToken };
 }
 
 async function submit(prepared: Prepared) {
@@ -50,6 +62,7 @@ describe('synthetic sandbox API end-to-end', () => {
     const result = await submit(prepared);
     expect(result.ok).toBe(true);
     expect(result.code).toBe('VERIFIED');
+    expect(result.receipt.assurance).toBe('SOFTWARE_KEY_SANDBOX');
     expect(result.disclosedClaims).toEqual(claims);
     expect(result.minimization.withheldCount).toBe(4);
     expect(result.minimization.withheldPercent).toBeCloseTo(200 / 3);
@@ -60,6 +73,17 @@ describe('synthetic sandbox API end-to-end', () => {
     expect(broker).toMatchObject({ ok: false, code: 'CLAIM_OUT_OF_SCOPE' });
     const unknown = await request('bfsi-insurance', 'unknown-verifier');
     expect(unknown).toMatchObject({ ok: false, code: 'VERIFIER_NOT_TRUSTED' });
+  });
+
+  it('rejects issuance and verification without the bound approval token', async () => {
+    const prepared = await prepare('bfsi-insurance', 'insurer-demo');
+    const { approvalToken: _omitted, ...unapproved } = prepared;
+    const issue = await server.app.inject({ method: 'POST', url: '/api/demo/issue', payload: {
+      intent: prepared.intent, intentHash: prepared.intentHash, holderPublicJwk: prepared.holderPublicJwk, sessionId: prepared.sessionId,
+    } });
+    expect(issue.json().ok).toBe(false);
+    expect((await server.app.inject({ method: 'POST', url: '/api/demo/verify', payload: unapproved })).json().ok).toBe(false);
+    expect(await submit(prepared)).toMatchObject({ ok: true, code: 'VERIFIED' });
   });
 
   it('rejects an altered intent before issuing or verifying and still allows the original', async () => {

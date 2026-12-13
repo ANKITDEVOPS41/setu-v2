@@ -5,4 +5,7 @@ dist/
 *.sqlite-shm
 *.sqlite-wal
 coverage/
+.work-tmp/
+test-results/
+playwright-report/
 .DS_Store

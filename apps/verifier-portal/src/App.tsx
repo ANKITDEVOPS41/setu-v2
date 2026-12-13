@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { OfflineVerifier } from './offline/OfflineVerifier';
 
 type RegistryEntry = { id: string; name: string; status: string; audience: string; keyIds: string[]; permittedScopes: { purpose: string; claims: string[] }[] };
 type Key = { kid?: string; kty?: string; crv?: string; x?: string; alg?: string };
@@ -40,6 +41,7 @@ export default function App() {
       </section>
       <div className="lower"><section aria-labelledby="issuer-heading"><div className="section-title"><div><p className="eyebrow">02 / ISSUER KEYS</p><h2 id="issuer-heading">Synthetic public JWKS</h2></div></div><div className="info-card"><p className="explain">These are public keys from the local synthetic issuer. A key identifier alone does not establish trust.</p>{issuer?.jwks?.keys.map((key, index) => <div className="key" key={key.kid || index}><div><span>KEY ID</span><strong>{key.kid || 'not supplied'}</strong></div><div><span>ALGORITHM / CURVE</span><strong>{[key.alg, key.crv || key.kty].filter(Boolean).join(' / ') || 'not supplied'}</strong></div><div><span>PUBLIC KEY</span><strong className="mono break">{key.x || 'not supplied'}</strong></div></div>)}{issuer?.validUntil && <p className="fine">Key-set validity: {issuer.validUntil}</p>}</div></section>
         <section aria-labelledby="audit-heading"><div className="section-title"><div><p className="eyebrow">03 / LOCAL AUDIT</p><h2 id="audit-heading">Recorded decisions</h2></div><span className="section-count">{events.length} EVENTS</span></div><div className="audit-card">{events.length === 0 ? <p className="empty">No events yet. Complete a wallet request, then refresh.</p> : events.slice().reverse().map((entry, index) => <details key={index}><summary><span className="event-dot" /> <strong>Audit event</strong><span>VIEW CHECKPOINT +</span></summary><pre>{JSON.stringify({ event: entry.event, checkpoint: entry.checkpoint, publicJwk: entry.publicJwk }, null, 2)}</pre></details>)}<p className="fine">Checkpoints are signed and linked. A local chain alone cannot prove that events were not omitted or that history was not truncated.</p></div></section></div>
+      <OfflineVerifier currentIssuer={issuer} />
       <div className="bottom-note"><span>DEMO BOUNDARY</span><p>All organisations and keys shown are synthetic. This screen does not establish real-world trust, UIDAI integration, or live revocation status.</p></div>
     </main><footer><span>SETU / TRUST SANDBOX</span><span>Built to make consent visible.</span></footer></div>;
 }
