@@ -1,0 +1,34 @@
+{
+  "name": "setu-synthetic-sandbox",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13 <23" },
+  "workspaces": ["apps/server", "apps/wallet", "apps/verifier-portal", "packages/contracts"],
+  "scripts": {
+    "build": "tsc --noEmit && npm run build -w @setu/wallet && npm run build -w @setu/verifier-portal",
+    "test": "vitest run",
+    "dev": "concurrently -k -n server,wallet,verifier \"npm run dev -w @setu/server\" \"npm run dev -w @setu/wallet\" \"npm run dev -w @setu/verifier-portal\""
+  },
+  "dependencies": {
+    "@sd-jwt/core": "0.25.1",
+    "@sd-jwt/crypto-nodejs": "0.19.0",
+    "canonicalize": "2.1.0",
+    "fastify": "5.12.9",
+    "jose": "6.3.1",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "@types/react": "19.0.14",
+    "@types/react-dom": "19.0.5",
+    "@vitejs/plugin-react": "4.3.4",
+    "concurrently": "9.1.2",
+    "tsx": "4.19.4",
+    "typescript": "5.8.3",
+    "vite": "6.4.6",
+    "vitest": "4.1.12"
+  }
+}
